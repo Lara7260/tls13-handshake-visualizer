@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Vizualizacija protokola za sigurnu komunikaciju TLS</title>
+   <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+   <!-- Navigacija - kartice -->
+   <nav>
+    <button id="btn-handshake" class="nav-gumb">TLS Handshake</button>
+    <button id="btn-mitm" class="nav-gumb">MITM Napad</button>
+   </nav>
+
+   <!-- Sekcija za TLS Handshake -->
+   <section id="sekcija-handshake">
+      <!-- Prikaz trenutne faze -->
+      <div id="faza-handshake" class="faza-prikaz"></div>
+      
+      <!-- Dijagram s klijentom i serverom -->
+      <div id="dijagram-handshake" class="dijagram">
+         <div id="klijent-handshake" class="box">
+            <span class="ikona">💻</span>
+            <p>Klijent</p>
+         </div>
+         <div id="strelica-handshake" class="strelica">
+            <!-- ovdje ce JS crtati strelice -->
+         </div>
+         <div id="server-handshake" class="box">
+            <span class="ikona">🖥️</span>
+            <p>Poslužitelj</p>
+         </div>
+      </div>
+      
+      <!--Gumbi -->
+      <div id="gumbi-hanshake" class="simulacija-gumbi">
+         <button id="btn-pokreni-handshake" class="gumb">Pokreni simuaciju</button>
+         <button id="btn-prethodni-korak" class="gumb" disabled>Prethodni korak</button>
+         <button id="btn-sljedeci-korak" class="gumb" disabled>Sljedeći korak</button>
+      </div>
+      
+      <!-- Prikaz trenutnog koraka -->
+       <div id="prikaz-handshake" class="prikaz-koraka">
+         <h2 id="naslov-koraka-handshake"></h2>
+         <p id="objasnjenje-koraka-handshake"></p>
+         <pre id="podaci-koraka-handshake"></pre>
+       </div>
+
+   </section>
+
+   <!-- Sekcija za MITM Napad -->
+   <section id="sekcija-mitm">
+       <!-- Prikaz trenutne faze -->     
+      <div id="faza-mitm" class="faza-prikaz"></div>
+            <!-- Dijagram s klijentom, napadacem i serverom -->
+       <div id="dijagram-mitm" class="dijagram">
+         <div id="klijent-mitm" class="box">
+            <span class="ikona">💻</span>
+            <p>Klijent</p>
+         </div>
+         <div id="strelica-klijent-mitm" class="strelica">
+            <!-- ovdje ce JS crtati strelice -->
+         </div>
+         <div id="napadac" class="box">
+            <span class="ikona">🧑‍💻</span>
+            <p>Napadač</p>
+         </div>
+         <div id="strelica-mitm-server" class="strelica">
+            <!-- ovdje ce JS crtati strelice -->
+         </div>
+         <div id="server-mitm" class="box">
+            <span class="ikona">🖥️</span>
+            <p>Poslužitelj</p>
+         </div>
+      </div>
+      
+      <!--Gumbi-->
+      <div id="gumbi-mitm" class="simulacija-gumbi">
+         <button id="btn-pokreni-mitm" class="gumb">Pokreni napad</button>
+         <button id="btn-prethodni-korak-mitm" class="gumb" disabled>Prethodni korak</button>
+         <button id="btn-sljedeci-korak-mitm" class="gumb" disabled>Sljedeći korak</button>
+      </div>
+      
+      <!-- Prikaz trenutnog koraka -->
+       <div id="prikaz-mitm" class="prikaz-koraka">
+         <h2 id="naslov-koraka-mitm"></h2>
+         <p id="objasnjenje-koraka-mitm"></p>
+         <pre id="podaci-koraka-mitm"></pre>
+       </div>
+
+   </section>
+
+   <script src="static/js/handshake.js"></script>
+   <script src="static/js/mitm.js"></script>
+   <script src="static/js/main.js"></script>
+</body>
+</html>
