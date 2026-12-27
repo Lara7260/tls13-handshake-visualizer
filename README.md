@@ -55,6 +55,6 @@ This is a teaching tool, not a TLS implementation. Do not use this code to prote
 - The same AES-GCM nonce is used for several messages. Real TLS uses a new nonce for every record, because reusing one breaks the encryption
 - Traffic secrets are derived without the transcript hash
 
-## What I learned
+## Conclusions
 
 Encryption alone does not stop a man-in-the-middle attack. If the client does not verify who it is talking to, it can set up a perfectly encrypted connection with the attacker.
